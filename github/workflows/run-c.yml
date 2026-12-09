@@ -1,0 +1,17 @@
+name: Run Organic Waste Estimator
+
+on:
+  push:
+    branches: [ "main" ]
+  workflow_dispatch:
+
+jobs:
+  build-and-run:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile C Program
+        run: gcc organic_waste_estimator.c -o estimator
+      - name: Run with Sample Input
+        run: |
+          printf "3\n12.5\n8.0\n9.5\n" | ./estimator
